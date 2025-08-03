@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Панель заказов</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f1f1f1;
+      padding: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background: #0088cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Создать заказ</h2>
+  <input type="text" id="user" placeholder="Имя / Телефон"><br><br>
+  <input type="text" id="address" placeholder="Адрес"><br><br>
+  <textarea id="products" placeholder="Товары"></textarea><br><br>
+  <button onclick="submitOrder()">Создать заказ</button>
+
+  <script>
+    function submitOrder() {
+      const user = document.getElementById("user").value;
+      const address = document.getElementById("address").value;
+      const products = document.getElementById("products").value;
+      const data = JSON.stringify({ user, address, products });
+
+      Telegram.WebApp.sendData(data); // Отправить в бота
+      Telegram.WebApp.close(); // Закрыть мини-приложение
+    }
+
+    Telegram.WebApp.expand(); // Развернуть окно
+  </script>
+</body>
+</html>
